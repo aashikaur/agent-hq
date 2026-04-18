@@ -84,13 +84,33 @@ Realistic personal-agent usage touches ~1-2% of the function quota. This is genu
 
 Everything else requires your API key.
 
-## OpenClaw skill — `mission-control-repurpose`
+## Agent skills
 
-The webinar demo skill is included at [`skills/mission-control-repurpose.md`](./skills/mission-control-repurpose.md).
+Two ready-to-use skill files ship in [`skills/`](./skills). Paste either into
+your OpenClaw (or Claude Code, or any LLM agent) skill folder and trigger it
+from chat.
 
-Paste it into your OpenClaw (or Claude Code, or any LLM agent) skill folder,
-set three env vars (`AGENT_HQ_URL`, `AGENT_HQ_KEY`, `GEMINI_API_KEY`), and
-trigger it with `"repurpose https://<any-url>"`. The agent will:
+### `brand-content-writer` — write original content in your voice
+
+File: [`skills/brand-content-writer.md`](./skills/brand-content-writer.md)
+
+Set two env vars (`AGENT_HQ_URL`, `AGENT_HQ_KEY`) and write a short `BRAND.md`
+brief defining your voice, vocabulary, audience, and default CTA. Then trigger
+with `"write a blog post about <topic>"`, `"write a LinkedIn post about <x>"`,
+`"write a landing page for <y>"`, etc. The agent will:
+
+1. Register itself on the dashboard (once), create a task card, move it to doing
+2. Draft the piece against your brand brief — blog, LinkedIn, email, tweet
+   thread, ad variants, or a full landing page
+3. For landing pages, publish them live at `/p/<slug>` with an embedded form
+4. Log the draft to Activity and close the task when done
+
+### `mission-control-repurpose` — turn one URL into five posts
+
+File: [`skills/mission-control-repurpose.md`](./skills/mission-control-repurpose.md)
+
+Set three env vars (`AGENT_HQ_URL`, `AGENT_HQ_KEY`, `GEMINI_API_KEY`) and
+trigger with `"repurpose https://<any-url>"`. The agent will:
 
 1. Create a task card in your dashboard
 2. Draft 5 repurposed pieces (LinkedIn, Instagram, Blog, X, Email)
